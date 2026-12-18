@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador Flash para Taller (USD)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Cotizador Flash para Taller</h1>
+      <p class="subtitle">Calcula presupuestos y ganancia neta en USD al instante.</p>
+    </header>
+
+    <section class="card main-card" aria-label="Datos de cotización">
+      <div class="field">
+        <label for="concepto">Concepto del trabajo <span class="optional">(opcional)</span></label>
+        <input
+          id="concepto"
+          type="text"
+          maxlength="90"
+          placeholder="Ej. Cambio de kit de arrastre / Mantenimiento"
+        />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="repuestos">Repuestos / Materiales (USD)</label>
+          <input id="repuestos" type="number" min="0" step="0.01" value="0.00" />
+        </div>
+
+        <div class="field">
+          <label for="manoObra">Mano de obra (USD)</label>
+          <input id="manoObra" type="number" min="0" step="0.01" value="0.00" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="margen">Margen de ganancia (%)</label>
+          <input id="margen" type="number" min="0" max="500" step="1" value="25" />
+        </div>
+
+        <div class="field">
+          <label for="ajuste">Descuento / Ajuste (USD)</label>
+          <input id="ajuste" type="number" step="0.01" value="0.00" placeholder="-5.00 o 0" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnCopiar" type="button" class="btn btn-primary">Copiar resumen WhatsApp</button>
+        <a
+          id="btnWhatsApp"
+          class="btn btn-whatsapp"
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Enviar por WhatsApp
+        </a>
+        <button id="btnImprimir" type="button" class="btn btn-secondary">Imprimir / PDF</button>
+        <button id="btnLimpiar" type="button" class="btn btn-ghost">Limpiar</button>
+      </div>
+      <p id="estadoCopia" class="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card results" aria-label="Resultados del cálculo">
+      <div class="result-header">
+        <span class="result-tag">RESUMEN EN USD</span>
+        <span id="conceptoVista" class="concept-pill">Servicio general</span>
+      </div>
+
+      <div class="result-row">
+        <span>Costo base (repuestos + mano de obra)</span>
+        <strong id="costoBase">$0.00</strong>
+      </div>
+      <div class="result-row">
+        <span>Ganancia del margen base</span>
+        <strong id="gananciaBase">$0.00</strong>
+      </div>
+      <div class="result-row">
+        <span>Ganancia neta tras ajuste</span>
+        <strong id="gananciaNeta" class="net-profit">$0.00</strong>
+      </div>
+      <div class="result-row total">
+        <span>Total sugerido al cliente</span>
+        <strong id="totalCliente">$0.00</strong>
+      </div>
+    </section>
+
+    <aside class="card upsell">
+      <h2>¿Necesitas llevar el control diario de tu taller?</h2>
+      <p>
+        Conoce <strong>Kit Taller Pro</strong> ($19 USD): sistema en Excel sin macros para PC y móvil,
+        Guía Rápida y formatos imprimibles en PDF con descarga inmediata.
+      </p>
+      <a
+        class="btn btn-accent"
+        href="https://codepaul.gumroad.com/l/kit-taller-pro"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Ver Kit Taller Pro ($19 USD)
+      </a>
+    </aside>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

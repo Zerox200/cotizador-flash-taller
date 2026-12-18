@@ -1,0 +1,324 @@
+:root {
+  --bg: #090b10;
+  --bg-glow: radial-gradient(circle at top, rgba(59, 130, 246, 0.14), transparent 58%);
+  --surface: #121620;
+  --surface-2: #191f2c;
+  --border: #283042;
+  --text: #f4f7fb;
+  --muted: #9aa5b8;
+  --primary: #2563eb;
+  --primary-hover: #3b82f6;
+  --primary-text: #ffffff;
+  --whatsapp: #16a34a;
+  --whatsapp-hover: #22c55e;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-glow), var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 24px 14px 56px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 580px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  padding: 4px 2px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.main-card {
+  border-top: 3px solid var(--primary);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.82rem;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]::placeholder {
+  color: #6f7a90;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  flex: 1 1 190px;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-whatsapp {
+  background: var(--whatsapp);
+  color: #ffffff;
+  flex: 1 1 170px;
+}
+
+.btn-whatsapp:hover {
+  background: var(--whatsapp-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+}
+
+.btn-accent {
+  background: var(--amber);
+  color: #111318;
+  margin-top: 8px;
+}
+
+.btn-accent:hover {
+  filter: brightness(1.06);
+}
+
+.copy-status {
+  min-height: 20px;
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--emerald);
+}
+
+.results {
+  display: grid;
+  gap: 8px;
+  border-top: 3px solid var(--emerald);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.result-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--emerald);
+}
+
+.concept-pill {
+  font-size: 0.82rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.result-row strong {
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.result-row strong.net-profit {
+  color: var(--amber);
+}
+
+.result-row.total {
+  border-bottom: none;
+  padding-top: 12px;
+  color: var(--text);
+}
+
+.result-row.total strong {
+  font-size: 1.5rem;
+  color: var(--emerald);
+}
+
+.upsell {
+  border-left: 3px solid var(--amber);
+}
+
+.upsell h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.upsell p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 480px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #111827;
+    padding: 0;
+  }
+
+  .actions,
+  .copy-status,
+  .upsell {
+    display: none !important;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    box-shadow: none;
+    color: #111827;
+  }
+
+  input,
+  .concept-pill {
+    background: #f9fafb;
+    color: #111827;
+    border-color: #d1d5db;
+  }
+
+  .result-row,
+  .subtitle {
+    color: #374151;
+  }
+
+  .result-row strong,
+  .result-row.total strong,
+  .result-row strong.net-profit {
+    color: #111827;
+  }
+}
