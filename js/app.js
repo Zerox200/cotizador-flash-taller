@@ -23,7 +23,10 @@ const logoModalEl = document.getElementById("logoModal");
 const GUMROAD_URL = "https://codepaul.gumroad.com/l/kit-taller-pro";
 
 function leerNumero(input, fallback = 0) {
-  const valor = parseFloat(input.value);
+  if (!input) return fallback;
+  const raw = String(input.value ?? "").trim().replace(",", ".");
+  if (raw === "") return fallback;
+  const valor = parseFloat(raw);
   return Number.isFinite(valor) ? valor : fallback;
 }
 
