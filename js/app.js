@@ -10,8 +10,6 @@ const gananciaBaseEl = document.getElementById("gananciaBase");
 const gananciaNetaEl = document.getElementById("gananciaNeta");
 const totalClienteEl = document.getElementById("totalCliente");
 
-const btnCopiarEl = document.getElementById("btnCopiar");
-const btnCopiarTallerEl = document.getElementById("btnCopiarTaller");
 const btnWhatsAppEl = document.getElementById("btnWhatsApp");
 const btnImprimirEl = document.getElementById("btnImprimir");
 const btnLimpiarEl = document.getElementById("btnLimpiar");
@@ -67,8 +65,7 @@ function calcular() {
   };
 }
 
-// Mensaje limpio para enviar al cliente (sin exponer margen interno ni enlace de venta)
-function construirTextoCliente() {
+function construirTextoWhatsApp() {
   const d = calcular();
   const lineas = [
     "*Cotización de Servicio*",
@@ -83,33 +80,14 @@ function construirTextoCliente() {
   }
 
   lineas.push(`*Total cotizado: ${formatoUSD(d.total)}*`);
-  return lineas.join("\n");
-}
-
-// Mensaje interno del taller con margen y ganancia neta
-function construirTextoTaller() {
-  const d = calcular();
-  const lineas = [
-    "*Desglose Interno — Taller (USD)*",
-    `• Concepto: ${d.concepto}`,
-    `• Costo base: ${formatoUSD(d.costoBase)} (Rep: ${formatoUSD(d.repuestos)} + M.O.: ${formatoUSD(d.manoObra)})`,
-    `• Margen (${d.margenPct}%): ${formatoUSD(d.gananciaBase)}`,
-  ];
-
-  if (d.ajuste !== 0) {
-    const signo = d.ajuste > 0 ? "+" : "";
-    lineas.push(`• Ajuste/Descuento: ${signo}${formatoUSD(d.ajuste)}`);
-  }
-
-  lineas.push(`• Ganancia neta tras ajuste: ${formatoUSD(d.gananciaNeta)}`);
-  lineas.push(`*Total sugerido al cliente: ${formatoUSD(d.total)}*`);
-  lineas.push(`Sistema de taller: ${GUMROAD_URL}`);
+  lineas.push("");
+  lineas.push(`Cotizado con Cotizador Flash · Control de taller: ${GUMROAD_URL}`);
 
   return lineas.join("\n");
 }
 
 function actualizarEnlaceWhatsApp() {
-  const texto = construirTextoCliente();
+  const texto = construirTextoWhatsApp();
   btnWhatsAppEl.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
 }
 
@@ -118,44 +96,13 @@ function refrescarTodo() {
   actualizarEnlaceWhatsApp();
 }
 
-function copiarTexto(texto, mensajeOk) {
-  actualizarEnlaceWhatsApp();
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard
-      .writeText(texto)
-      .then(() => {
-        estadoCopiaEl.textContent = mensajeOk;
-      })
-      .catch(() => {
-        estadoCopiaEl.textContent = "No se pudo copiar automáticamente.";
-      });
-  } else {
-    estadoCopiaEl.textContent = "Copia manual disponible en tu navegador.";
-  }
-}
-
-function copiarResumen() {
-  copiarTexto(
-    construirTextoCliente(),
-    "Cotización para el cliente copiada al portapapeles."
-  );
-}
-
-function copiarDesgloseTaller() {
-  copiarTexto(
-    construirTextoTaller(),
-    "Desglose interno del taller copiado al portapapeles."
-  );
-}
-
 function limpiar() {
   conceptoEl.value = "";
   repuestosEl.value = "0.00";
   manoObraEl.value = "0.00";
   margenEl.value = "25";
   ajusteEl.value = "0.00";
-  estadoCopiaEl.textContent = "";
+  if (estadoCopiaEl) estadoCopiaEl.textContent = "";
   refrescarTodo();
 }
 
@@ -195,15 +142,11 @@ function cerrarLogoModal() {
 
 [conceptoEl, repuestosEl, manoObraEl, margenEl, ajusteEl].forEach((el) => {
   el.addEventListener("input", () => {
-    estadoCopiaEl.textContent = "";
+    if (estadoCopiaEl) estadoCopiaEl.textContent = "";
     refrescarTodo();
   });
 });
 
-btnCopiarEl.addEventListener("click", copiarResumen);
-if (btnCopiarTallerEl) {
-  btnCopiarTallerEl.addEventListener("click", copiarDesgloseTaller);
-}
 btnImprimirEl.addEventListener("click", () => window.print());
 btnLimpiarEl.addEventListener("click", limpiar);
 
