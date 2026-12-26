@@ -475,3 +475,6 @@ input[type="number"]:focus {
     color: #111827;
   }
 }
+.actions-full {
+  grid-column: 1 / -1;
+}

@@ -11,6 +11,7 @@ const gananciaNetaEl = document.getElementById("gananciaNeta");
 const totalClienteEl = document.getElementById("totalCliente");
 
 const btnCopiarEl = document.getElementById("btnCopiar");
+const btnCopiarTallerEl = document.getElementById("btnCopiarTaller");
 const btnWhatsAppEl = document.getElementById("btnWhatsApp");
 const btnImprimirEl = document.getElementById("btnImprimir");
 const btnLimpiarEl = document.getElementById("btnLimpiar");
@@ -66,13 +67,32 @@ function calcular() {
   };
 }
 
-function construirTextoResumen() {
+// Mensaje limpio para enviar al cliente (sin exponer margen interno ni enlace de venta)
+function construirTextoCliente() {
   const d = calcular();
   const lineas = [
-    "*Cotización Flash — Taller (USD)*",
-    `• Concepto: ${d.concepto}`,
-    `• Repuestos/Materiales: ${formatoUSD(d.repuestos)}`,
+    "*Cotización de Servicio*",
+    `• Trabajo: ${d.concepto}`,
+    `• Repuestos / Materiales: ${formatoUSD(d.repuestos)}`,
     `• Mano de obra: ${formatoUSD(d.manoObra)}`,
+  ];
+
+  if (d.ajuste !== 0) {
+    const etiquetaAjuste = d.ajuste < 0 ? "Descuento aplicado" : "Ajuste aplicado";
+    lineas.push(`• ${etiquetaAjuste}: ${formatoUSD(Math.abs(d.ajuste))}`);
+  }
+
+  lineas.push(`*Total cotizado: ${formatoUSD(d.total)}*`);
+  return lineas.join("\n");
+}
+
+// Mensaje interno del taller con margen y ganancia neta
+function construirTextoTaller() {
+  const d = calcular();
+  const lineas = [
+    "*Desglose Interno — Taller (USD)*",
+    `• Concepto: ${d.concepto}`,
+    `• Costo base: ${formatoUSD(d.costoBase)} (Rep: ${formatoUSD(d.repuestos)} + M.O.: ${formatoUSD(d.manoObra)})`,
     `• Margen (${d.margenPct}%): ${formatoUSD(d.gananciaBase)}`,
   ];
 
@@ -81,14 +101,15 @@ function construirTextoResumen() {
     lineas.push(`• Ajuste/Descuento: ${signo}${formatoUSD(d.ajuste)}`);
   }
 
-  lineas.push(`*Total sugerido: ${formatoUSD(d.total)}*`);
-  lineas.push(`Control completo de taller: ${GUMROAD_URL}`);
+  lineas.push(`• Ganancia neta tras ajuste: ${formatoUSD(d.gananciaNeta)}`);
+  lineas.push(`*Total sugerido al cliente: ${formatoUSD(d.total)}*`);
+  lineas.push(`Sistema de taller: ${GUMROAD_URL}`);
 
   return lineas.join("\n");
 }
 
 function actualizarEnlaceWhatsApp() {
-  const texto = construirTextoResumen();
+  const texto = construirTextoCliente();
   btnWhatsAppEl.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
 }
 
@@ -97,15 +118,14 @@ function refrescarTodo() {
   actualizarEnlaceWhatsApp();
 }
 
-function copiarResumen() {
-  const texto = construirTextoResumen();
+function copiarTexto(texto, mensajeOk) {
   actualizarEnlaceWhatsApp();
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard
       .writeText(texto)
       .then(() => {
-        estadoCopiaEl.textContent = "Resumen copiado listo para pegar en WhatsApp.";
+        estadoCopiaEl.textContent = mensajeOk;
       })
       .catch(() => {
         estadoCopiaEl.textContent = "No se pudo copiar automáticamente.";
@@ -113,6 +133,20 @@ function copiarResumen() {
   } else {
     estadoCopiaEl.textContent = "Copia manual disponible en tu navegador.";
   }
+}
+
+function copiarResumen() {
+  copiarTexto(
+    construirTextoCliente(),
+    "Cotización para el cliente copiada al portapapeles."
+  );
+}
+
+function copiarDesgloseTaller() {
+  copiarTexto(
+    construirTextoTaller(),
+    "Desglose interno del taller copiado al portapapeles."
+  );
 }
 
 function limpiar() {
@@ -124,6 +158,28 @@ function limpiar() {
   estadoCopiaEl.textContent = "";
   refrescarTodo();
 }
+
+function prepararCampoAlEnfocar(input, valoresCeroPorDefecto) {
+  if (!input) return;
+  input.addEventListener("focus", () => {
+    const actual = String(input.value ?? "").trim();
+    if (valoresCeroPorDefecto.includes(actual)) {
+      input.value = "";
+    }
+  });
+  input.addEventListener("blur", () => {
+    const actual = String(input.value ?? "").trim();
+    if (actual === "") {
+      input.value = valoresCeroPorDefecto[0];
+      refrescarTodo();
+    }
+  });
+}
+
+prepararCampoAlEnfocar(repuestosEl, ["0.00", "0,00", "0"]);
+prepararCampoAlEnfocar(manoObraEl, ["0.00", "0,00", "0"]);
+prepararCampoAlEnfocar(ajusteEl, ["0.00", "0,00", "0"]);
+prepararCampoAlEnfocar(margenEl, ["25", "0"]);
 
 function abrirLogoModal() {
   if (!logoModalEl) return;
@@ -145,6 +201,9 @@ function cerrarLogoModal() {
 });
 
 btnCopiarEl.addEventListener("click", copiarResumen);
+if (btnCopiarTallerEl) {
+  btnCopiarTallerEl.addEventListener("click", copiarDesgloseTaller);
+}
 btnImprimirEl.addEventListener("click", () => window.print());
 btnLimpiarEl.addEventListener("click", limpiar);
 
